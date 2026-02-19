@@ -1,0 +1,82 @@
+<!-- gallery.html - READY FOR REAL IMAGES -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery - ABC Modern School</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Your existing nav and hero sections stay SAME -->
+
+    <section class="gallery-section">
+        <div class="container">
+            <div class="gallery-grid">
+                <!-- ✅ REAL IMAGES - REPLACE SVG -->
+                <div class="gallery-item" onclick="openModal(0)">
+                    <img src="img1.jpg" alt="Main School Building" loading="lazy">
+                    <div class="gallery-overlay">
+                        <h3>Main School Building</h3>
+                    </div>
+                </div>
+
+                <div class="gallery-item" onclick="openModal(1)">
+                    <img src="img2.jpg" alt="Science Laboratory" loading="lazy">
+                    <div class="gallery-overlay">
+                        <h3>Science Laboratory</h3>
+                    </div>
+                </div>
+
+                <div class="gallery-item" onclick="openModal(2)">
+                    <img src="img3.jpg" alt="Smart Classroom" loading="lazy">
+                    <div class="gallery-overlay">
+                        <h3>Smart Classroom</h3>
+                    </div>
+                </div>
+
+                <div class="gallery-item" onclick="openModal(3)">
+                    <img src="img4.jpg" alt="Sports Ground" loading="lazy">
+                    <div class="gallery-overlay">
+                        <h3>Sports Ground</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal stays SAME -->
+    <div id="imageModal" class="modal">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <img class="modal-content" id="modalImage">
+    </div>
+
+    <!-- ✅ EMBEDDED JAVASCRIPT - FIXED MODAL -->
+    <script>
+        // Modal images will use the SAME src as thumbnails
+        function openModal(index) {
+            const modal = document.getElementById('imageModal');
+            const modalImg = document.getElementById('modalImage');
+            const thumbnails = document.querySelectorAll('.gallery-item img');
+            
+            modal.style.display = 'block';
+            modalImg.src = thumbnails[index].src;  // Use real image!
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('imageModal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close on outside click & Escape key
+        document.getElementById('imageModal').onclick = function(e) {
+            if (e.target.id === 'imageModal') closeModal();
+        };
+        
+        document.onkeydown = function(e) {
+            if (e.key === 'Escape') closeModal();
+        };
+    </script>
+</body>
+</html>
